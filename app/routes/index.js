@@ -39,9 +39,6 @@ router.post("/send", async (req, res) => {
 
 // TODO: Tambahkan Route LIKE di sini
 // Clue: router.post('/like/:id', async (req, res) => { ... })
-
-// TODO: Tambahkan Route DISLIKE di sini
-// Clue: Mirip like, tapi yang ditambah kolom dislikes
 router.post('/like/:id', async (req, res) => {
     const id = req.params.id;
     try {
@@ -55,6 +52,9 @@ router.post('/like/:id', async (req, res) => {
 });
 
 // Route DISLIKE
+// TODO: Tambahkan Route DISLIKE di sini
+// Clue: Mirip like, tapi yang ditambah kolom dislikes
+//dislike
 router.post('/dislike/:id', async (req, res) => {
     const id = req.params.id;
     try {
