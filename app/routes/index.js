@@ -42,5 +42,28 @@ router.post("/send", async (req, res) => {
 
 // TODO: Tambahkan Route DISLIKE di sini
 // Clue: Mirip like, tapi yang ditambah kolom dislikes
+router.post('/like/:id', async (req, res) => {
+    const id = req.params.id;
+    try {
+        // Tambah 1 ke kolom likes berdasarkan ID
+        await db.query("UPDATE menfess SET likes = likes + 1 WHERE id = ?", [id]);
+        res.redirect('/'); // Kembali ke halaman utama
+    } catch (err) {
+        console.error(err);
+        res.redirect('/');
+    }
+});
 
+// Route DISLIKE
+router.post('/dislike/:id', async (req, res) => {
+    const id = req.params.id;
+    try {
+        // Tambah 1 ke kolom dislikes berdasarkan ID
+        await db.query("UPDATE menfess SET dislikes = dislikes + 1 WHERE id = ?", [id]);
+        res.redirect('/'); // Kembali ke halaman utama
+    } catch (err) {
+        console.error(err);
+        res.redirect('/');
+    }
+});
 module.exports = router;

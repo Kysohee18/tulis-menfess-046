@@ -62,14 +62,59 @@
           </div>
 
           <div
-            class="mt-4 pt-4 border-t border-black/5 flex justify-between items-center text-xs text-slate-500"
+            class="mt-4 pt-4 border-t border-black/5 flex justify-between items-end"
           >
-            <span class="font-bold text-slate-700 truncate max-w-[120px]"
-              >From: <%= msg.sender %></span
-            >
-            <span><%= timeStr %></span>
+            <div class="text-xs text-slate-500 flex flex-col gap-1">
+              <span class="font-bold text-slate-700 truncate max-w-[120px]"
+                >From: <%= msg.sender %></span
+              >
+              <span><%= timeStr %></span>
+            </div>
+
+            <div class="flex items-center gap-3" onclick="event.stopPropagation()">
+              
+              <form action="/like/<%= msg.id %>" method="POST">
+                <button
+                  type="submit"
+                  class="flex items-center gap-1 text-slate-400 hover:text-green-600 transition group/btn"
+                  title="Like"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 transform group-hover/btn:scale-110 transition"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z"
+                    />
+                  </svg>
+                  <span class="font-bold text-sm"><%= msg.likes || 0 %></span>
+                </button>
+              </form>
+
+              <form action="/dislike/<%= msg.id %>" method="POST">
+                <button
+                  type="submit"
+                  class="flex items-center gap-1 text-slate-400 hover:text-red-600 transition group/btn"
+                  title="Dislike"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 transform group-hover/btn:scale-110 transition mt-1"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M18 9.5a1.5 1.5 0 11-3 0v-6a1.5 1.5 0 013 0v6zM14 9.667v-5.43a2 2 0 00-1.105-1.79l-.05-.025A4 4 0 0011.055 2H5.64a2 2 0 00-1.962 1.608l-1.2 6A2 2 0 004.44 12H8v4a2 2 0 002 2 1 1 0 001-1v-.667a4 4 0 01.8-2.4l1.4-1.866a4 4 0 00.8-2.4z"
+                    />
+                  </svg>
+                  <span class="font-bold text-sm"><%= msg.dislikes || 0 %></span>
+                </button>
+              </form>
+            </div>
           </div>
-        </div>
+          </div>
         <% }) %>
       </div>
 
@@ -114,129 +159,3 @@
       class="relative z-50 hidden"
       aria-labelledby="modal-title"
       role="dialog"
-      aria-modal="true"
-    >
-      <div
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity opacity-0"
-        id="modalBackdrop"
-      ></div>
-
-      <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
-        <div
-          class="flex min-h-full items-center justify-center p-4 text-center sm:p-0"
-        >
-          <div
-            class="relative transform overflow-hidden rounded-3xl text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg scale-95 opacity-0"
-            id="modalPanel"
-          >
-            <div
-              id="modalCard"
-              class="bg-white px-8 py-8 sm:p-10 border-4 border-white"
-            >
-              <div class="absolute top-4 right-4">
-                <button
-                  type="button"
-                  onclick="closeModal()"
-                  class="text-black/20 hover:text-black/50 transition rounded-full p-1 hover:bg-black/5"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-8 w-8"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </svg>
-                </button>
-              </div>
-
-              <div>
-                <div
-                  class="flex items-center gap-2 mb-6 text-sm text-slate-500/80 uppercase tracking-wider"
-                >
-                  <span id="modalSender">From: ???</span>
-                  <span>•</span>
-                  <span id="modalTime">00:00</span>
-                </div>
-
-                <div class="mt-2">
-                  <p
-                    id="modalContent"
-                    class="text-2xl text-slate-800 leading-relaxed whitespace-pre-wrap font-sans"
-                  ></p>
-                </div>
-              </div>
-
-              <div class="mt-8 pt-6 border-t border-black/5 text-center">
-                <button
-                  type="button"
-                  onclick="closeModal()"
-                  class="inline-flex w-full justify-center rounded-xl bg-black/5 px-3 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:bg-black/10 transition"
-                >
-                  Tutup
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <%- include('partials/footer') %>
-
-    <script>
-      const modal = document.getElementById("menfessModal");
-      const backdrop = document.getElementById("modalBackdrop");
-      const panel = document.getElementById("modalPanel");
-      const modalCard = document.getElementById("modalCard");
-
-      const modalContent = document.getElementById("modalContent");
-      const modalSender = document.getElementById("modalSender");
-      const modalTime = document.getElementById("modalTime");
-
-      function openModal(sender, content, color, time) {
-        modalContent.innerText = content;
-        modalSender.innerText = "From: " + sender;
-        modalTime.innerText = time;
-
-        const colors = [
-          "bg-white",
-          "bg-red-100",
-          "bg-blue-100",
-          "bg-green-100",
-          "bg-yellow-100",
-          "bg-purple-100",
-        ];
-        modalCard.classList.remove(...colors);
-
-        modalCard.classList.add(color);
-
-        modal.classList.remove("hidden");
-
-        setTimeout(() => {
-          backdrop.classList.remove("opacity-0");
-          panel.classList.remove("scale-95", "opacity-0");
-          panel.classList.add("scale-100", "opacity-100");
-        }, 10);
-      }
-
-      function closeModal() {
-        backdrop.classList.add("opacity-0");
-        panel.classList.remove("scale-100", "opacity-100");
-        panel.classList.add("scale-95", "opacity-0");
-
-        setTimeout(() => {
-          modal.classList.add("hidden");
-        }, 300);
-      }
-
-      backdrop.addEventListener("click", closeModal);
-    </script>
-  </body>
-</html>
